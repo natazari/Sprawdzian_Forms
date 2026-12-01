@@ -17,17 +17,17 @@ import { useState } from "react";
 
                   <div className="d-flex align-items-center gap-3">
 
-                    <div className="guest-avatar">
+                    {/* <div className="guest-avatar">
                       {name[0].toUpperCase()}
                       
-                    </div>
+                    </div> */}
 
                     <div className="flex-grow-1">
                       <div className="fw-semibold"><p>{id}:DDDDDDDDDDDD</p>
-                       {name}
+                       <p>{name}</p>
                       </div>
                       <div className="small text-secondary">
-                        {email}
+                        <p>{email}</p>
                       </div>
                       <div className="small text-secondary">
                         {phoneNo}
@@ -91,7 +91,7 @@ function App() {
   ticketType:""
 
 });
-const ticketTypes: string[] = ["standard", "vip", "student"];
+const ticketTypes: string[] = ["Standard", "VIP", "Student", "Premium", "Speaker" ];
 const ticketTypesItems = ticketTypes.map(ticketT => <option key={ticketT} value={ticketT}>{ticketT}</option>)
 
 const[guests, setGuests] = useState<PropsGuest[]>([
@@ -229,7 +229,7 @@ function handleChange(event: any) {
                     type="text"
                     className="form-control is-invalid"
                     placeholder="Jan Kowalski"
-                    
+                    required
                   />
                   <div className="invalid-feedback">
                     Podaj poprawne imię i nazwisko.
@@ -244,7 +244,7 @@ function handleChange(event: any) {
                     type="email"
                     className="form-control is-invalid"
                     placeholder="nick@email.pl"
-                    
+                    required
                   />
                   <div className="invalid-feedback">
                     Podaj poprawnego maila
@@ -261,7 +261,7 @@ function handleChange(event: any) {
                     placeholder="48123123123"
                     min="9"
                     max="11"
-                    
+                    required
                   />
                   <div className="invalid-feedback">
                     Podaj poprawny numer telefonu
