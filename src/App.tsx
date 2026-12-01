@@ -104,6 +104,9 @@ if(guests.length===10){
 
   if(formData.name==="" || formData.email==="" ||formData.phoneNo==="" || formData.ticketType===""){
     alert("wypelnij wszystkie pola");
+  }
+  else if(formData.name.length<3){
+    alert("odpowiednia dlugoss imienia i nazwiska");
   }else {
       const newGuest: PropsGuest = {
     id: newId(),
