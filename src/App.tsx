@@ -23,7 +23,7 @@ import { useState } from "react";
                     </div> */}
 
                     <div className="flex-grow-1">
-                      <div className="fw-semibold"><p>{id}:DDDDDDDDDDDD</p>
+                      <div className="fw-semibold"><p>{id}</p>
                        <p>{name}</p>
                       </div>
                       <div className="small text-secondary">
@@ -54,35 +54,13 @@ import { useState } from "react";
       </>
     )
   }
-const initialGuests = [
-  {
-    id: 1,
-    name: "Anna Kowalska",
-    email: "anna@example.com",
-    phoneNo: "+48501123456",
-    ticketType: "standard",
-  },
-  {
-    id: 2,
-    name: "Jan Nowak",
-    email: "jan@example.com",
-    phoneNo: "+48602123456",
-    ticketType: "vip",
-  },
-  {
-    id: 3,
-    name: "Maria Wiśniewska",
-    email: "maria@example.com",
-    phoneNo: "+48603123456",
-    ticketType: "student",
-  },
-];
+
 
 function App() {
   function newId(){
-    let idcounter = 3;
+    let idcounter = guests.length;
     
-    return idcounter++;
+    return ++idcounter;
   }
   const [formData, setFormData] = useState({
   name: "",
@@ -120,9 +98,14 @@ const[guests, setGuests] = useState<PropsGuest[]>([
 function createGuest(event:any){
   event.preventDefault();
 
+if(guests.length===10){
+  return;
+}else{
 
-
-  const newGuest: PropsGuest = {
+  if(formData.name==="" || formData.email==="" ||formData.phoneNo==="" || formData.ticketType===""){
+    alert("wypelnij wszystkie pola");
+  }else {
+      const newGuest: PropsGuest = {
     id: newId(),
     name: formData.name,
     email: formData.email,
@@ -135,7 +118,12 @@ setGuests(prev=>[...prev, newGuest]);
 formData.name="";
   
 
-  console.log("Formularz został wysłany!");
+  console.log("Formularz został wysłany!");}
+  }
+
+
+
+  
 }
 
 function handleChange(event: any) {
@@ -146,6 +134,7 @@ function handleChange(event: any) {
     ...prev,
     [name]: value
   }));
+  
 
   
 }
@@ -222,14 +211,16 @@ function handleChange(event: any) {
               <form onSubmit={createGuest}>
 
                 <div className="mb-3">
-                  <label className="form-label">
+                  <label className="form-label" >
                     Imię i nazwisko
                   </label>
                   <input
                     type="text"
                     className="form-control is-invalid"
+                    id="name" name="name" value={formData.name} onChange={handleChange}
                     placeholder="Jan Kowalski"
-                    required
+                    
+
                   />
                   <div className="invalid-feedback">
                     Podaj poprawne imię i nazwisko.
@@ -244,7 +235,9 @@ function handleChange(event: any) {
                     type="email"
                     className="form-control is-invalid"
                     placeholder="nick@email.pl"
-                    required
+                    id="email" name="email" value={formData.email} onChange={handleChange}
+                    
+
                   />
                   <div className="invalid-feedback">
                     Podaj poprawnego maila
@@ -261,7 +254,9 @@ function handleChange(event: any) {
                     placeholder="48123123123"
                     min="9"
                     max="11"
-                    required
+                    id="phoneNo" name="phoneNo" value={formData.phoneNo} onChange={handleChange}
+                    
+
                   />
                   <div className="invalid-feedback">
                     Podaj poprawny numer telefonu
@@ -270,7 +265,8 @@ function handleChange(event: any) {
 
                 <div className="mb-3">
                   <label htmlFor="ticketType">Typ biletu:</label>
-      <select id="ticketType" name="ticketType" value={formData.ticketType} onChange={handleChange} required>
+      <select id="ticketType" name="ticketType" value={formData.ticketType} onChange={handleChange} 
+      >
         <option value="">--wybierz--</option>
         {ticketTypesItems}
       </select>
